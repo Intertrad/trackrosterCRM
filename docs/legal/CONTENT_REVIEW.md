@@ -35,18 +35,65 @@ doit être reportée dans les deux fichiers. Le sélecteur de langue de l’accu
 pilote aussi les trois documents, leur header et leur footer ; le choix est
 conservé dans le navigateur. Les URL et les ancres restent identiques.
 
-Les passages entourés de `**` sont affichés en gras. Remplacer les trois passages
-« À compléter » avec les informations réelles :
+L’utilisateur a confirmé une durée de conservation de **120 jours à compter de
+la création de chaque donnée** et les
+prestataires **Vercel, Render et Supabase**. Ces informations sont reportées dans
+les versions française et anglaise. Les adresses administratives sont issues de :
 
-| Document et section              | Informations à renseigner                                                                                                                                                          |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `legalNotice`, `hebergement`     | Hébergeur(s) du site, de l’application et des données : nom, adresse, téléphone et pays d’hébergement. Préciser le service interne concerné en cas d’auto-hébergement.             |
-| `privacyPolicy`, `destinataires` | Prestataires techniques, pays de traitement et garanties applicables en cas de transfert hors EEE. Ne pas annoncer une localisation ou une absence de transfert sans vérification. |
-| `privacyPolicy`, `conservation`  | Durées et points de départ pour comptes, prospects, historiques, messages, fichiers et journaux ; suppression, éventuel archivage et rotation des sauvegardes.                     |
+- [Vercel — Privacy Notice](https://vercel.com/legal/privacy-notice)
+- [Render — Terms of Service](https://render.com/terms)
+- [Supabase — Terms of Service](https://supabase.com/terms)
+
+L’utilisateur indique ensuite que TrackRoster utilise le même hébergement
+qu’Anivaya et demande de reprendre ses mentions. La référence locale
+`Anivaya/front-back/deploy/legal.public.json` indique Vercel pour le site,
+Francfort (Allemagne) pour Render et pour la base de données et les documents
+Supabase. Ces informations sont reprises sur cette base déclarative, sans
+vérification des réglages de déploiement de TrackRoster. Anivaya ne précise pas
+les pays de traitement effectifs chez Vercel, ni les mécanismes précis encadrant
+les transferts : ces points restent à compléter. Les adresses administratives
+ne prouvent pas la localisation des données du projet. Pour Supabase,
+vérifier l’entité contractante : les conditions standard désignent Supabase Pte. Ltd.
+hors achat via AWS Marketplace.
+
+Les passages entourés de `**` restent affichés en gras pour les précisions manquantes :
+
+| Document et section              | Informations à renseigner                                                                                                                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `legalNotice`, `hebergement`     | Pays de traitement effectifs chez Vercel ; coordonnées téléphoniques des hébergeurs.                                                                                                      |
+| `privacyPolicy`, `destinataires` | Autres pays de traitement ou d’accès et garanties applicables aux éventuels transferts hors EEE.                                                                                          |
+| `privacyPolicy`, `conservation`  | Mise en œuvre de la suppression ou de l’anonymisation à 120 jours ; fréquence et durée de conservation des sauvegardes, fichiers inclus ; délai d’effacement des données dans les copies. |
 
 Le paragraphe sur l’hébergement de la confidentialité renvoie également à la
 rubrique correspondante des mentions légales pour éviter des informations contradictoires.
-Aucun hébergeur, pays ou délai n’a été inventé.
+La modification porte uniquement sur les textes. Elle ne configure pas de purge
+automatique à 120 jours et ne vérifie pas les paramètres des services hébergés.
+Aucun pays de stockage ou mécanisme de suppression n’a été supposé.
+
+## Fonctionnement constaté dans le dépôt
+
+L’examen du code du 1er décembre 2026 ne trouve pas de purge générale à 120 jours.
+Les deux langues présentent donc cette durée comme une règle prévue, dont la mise
+en œuvre reste à réaliser, et précisent que les données peuvent rester au-delà.
+
+- Les prospects sont archivés par `prospect-master.controller.ts`, et les contacts
+  par `prospect-master.service.ts` : leurs données restent en base.
+- `messaging.module.ts` retire le texte original des messages dont la suppression
+  est autorisée et conserve la ligne avec le statut `deleted`. La version distante
+  de `main` utilise le marqueur `[deleted]` pour respecter la contrainte de la base.
+- `membership.service.ts` change le statut d’un membre lors de son départ ; ce
+  changement ne constitue pas un effacement de ses données ou de l’historique.
+- `scripts/backup-postgres.mjs` produit une archive PostgreSQL datée et une empreinte
+  SHA-256. Le script ne planifie pas les sauvegardes et ne supprime pas les anciennes.
+  Les contenus du stockage de fichiers ne sont pas inclus dans cette archive.
+- `scripts/verify-postgres-backup.mjs` lit le catalogue de l’archive ; ce contrôle
+  seul n’effectue pas de restauration. `docs/operations/BACKUP_RESTORE.md` rapporte
+  un exercice de restauration isolé et indique que la planification de production,
+  la conservation chiffrée hors compte et la sauvegarde des fichiers restent ouvertes.
+
+Cet examen est limité au dépôt. Il ne prouve pas l’état des sauvegardes ou des tâches
+configurées directement chez les hébergeurs. Aucun effacement ni sauvegarde n’a été
+exécuté pour cette mise à jour des textes.
 
 ## Vérification de l’interface bilingue
 

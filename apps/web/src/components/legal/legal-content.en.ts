@@ -38,7 +38,24 @@ export const legalNoticeEn: LegalDocument = {
       id: 'hebergement',
       title: 'Hosting',
       paragraphs: [
-        '**To be completed: hosting provider’s name, address, telephone number and hosting country for the website, application and data.**',
+        'TrackRoster uses hosting services from Vercel, Render and Supabase. The administrative addresses published by these providers are listed below; they do not necessarily indicate where data is stored.',
+        '**To be completed: countries where Vercel processes website data, and the hosting providers’ telephone numbers.**',
+      ],
+      details: [
+        {
+          label: 'Website — Vercel',
+          value: 'Vercel Inc. — 440 N Barranca Avenue #4133, Covina, CA 91723, United States.',
+        },
+        {
+          label: 'Application server — Render',
+          value:
+            'Render Services, Inc. — 525 Brannan Street, Suite 300, San Francisco, CA 94107, United States. Servers located in Frankfurt, Germany (European Union).',
+        },
+        {
+          label: 'Database and documents — Supabase',
+          value:
+            'Supabase Pte. Ltd. — 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513, Singapore. Database and documents hosted in Frankfurt, Germany (European Union).',
+        },
       ],
     },
     {
@@ -93,7 +110,8 @@ export const privacyPolicyEn: LegalDocument = {
       title: 'Access and hosting',
       paragraphs: [
         'Access to data depends on each person’s permissions, team and scope. Managers and administrators access the information they need for their duties. Authorised technical personnel may access it for operations or support, limited to what they need.',
-        '**To be completed: technical service providers, countries where data is processed and, for transfers outside the European Economic Area, applicable safeguards.**',
+        'Vercel hosts the website. Render hosts the application server in Frankfurt, Germany. Supabase hosts the database and documents in Frankfurt, Germany, within the European Union.',
+        '**To be completed: other countries where data is processed or accessed, particularly by Vercel, and safeguards applicable to any transfers outside the European Economic Area.**',
       ],
       link: { href: '/mentions-legales#hebergement', label: 'Hosting information' },
     },
@@ -101,7 +119,10 @@ export const privacyPolicyEn: LegalDocument = {
       id: 'conservation',
       title: 'Data retention',
       paragraphs: [
-        '**To be completed: retention periods for accounts, prospect data, activity histories, messages, files and logs, as well as deletion and backup rotation rules.**',
+        'The planned retention period for personal data in TrackRoster is 120 days from the creation of each data item. The current version does not implement general automatic erasure at that deadline, so data may remain stored beyond that period.',
+        'Deleting a prospect or contact currently archives it: the data remains in the database. When a message can be deleted, its text is erased, but its database record is retained.',
+        'A database backup tool is available. Backup frequency, retention periods and deletion of older copies still need to be confirmed for the environment in use. Files and attachments require a separate backup.',
+        '**To be completed: implementation of deletion or anonymisation after 120 days, backup frequency and retention periods, including file backups, and the time it takes for deleted data to disappear from those copies.**',
         'Removing access does not automatically delete shared history. Deletion requests are assessed in light of the purposes, individuals’ rights and applicable obligations.',
       ],
     },
