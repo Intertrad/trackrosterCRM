@@ -88,6 +88,34 @@ The reference uses browser-local demo workflow models. The connected app retains
 
 ## Public marketing surface
 
+Public legal documents at `/mentions-legales`, `/confidentialite` and
+`/conditions-utilisation` share `components/legal/legal-page.tsx` and its CSS
+module. They reuse Inter, the brand mark and the canonical navy/blue/lime tokens.
+The public header is shared directly with the landing page through
+`components/marketing/marketing-header.tsx`; its section links return to the landing
+page from a legal route. The document uses a single readable text column with
+a compact icon and title in a white, bordered reading panel on the pale canvas,
+without a hero or sidebar, following the user's Anivaya
+reference. Missing information is emphasized in bold within the document. There
+is no top document navigation or back-to-top link. The full public footer is shared
+with the landing page through `components/marketing/marketing-footer.tsx` and sits
+after the document, at the bottom of the page. Legal navigation
+is owned by `components/legal/legal-links.tsx` and reused in the landing, login and
+document footers. These documents remain public outside the application shell.
+The landing language selector controls the complete French or English document,
+header and footer through one `useMarketingLanguage` instance, retaining the
+existing browser preference. Translations live in `legal-content.en.ts`; paths
+and anchor IDs stay stable across languages. The document language and browser
+title follow the selection independently of the account locale. The legal CSS
+module owns responsive gutters, heading sizes and stacked publisher details;
+the shared marketing CSS owns the wrapping mobile menu and footer.
+Legal headings and sections use a short fade/vertical entrance. Browsers supporting
+CSS view timelines reveal sections as they enter the viewport; other browsers use
+a brief stagger on page load. Content never depends on JavaScript visibility.
+Fine-pointer hover softly highlights a section, its heading, publisher details
+and link arrows. Keyboard focus also highlights the containing section. Reduced
+motion disables movement, and print removes all entrance effects.
+
 The public product introduction lives at `/landing` and is also rendered for
 anonymous visitors at `/`. Its composition is owned by
 `components/marketing/landing-page.tsx`; its responsive styling and motion are kept

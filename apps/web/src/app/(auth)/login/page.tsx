@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { AuthShell } from '@/components/auth/auth-shell';
 import { LoginForm } from '@/components/auth/login-form';
 import { Alert } from '@/components/ui/alert';
+import { LegalLinks } from '@/components/legal/legal-links';
 export const metadata: Metadata = {
   title: 'Connexion',
   description: 'Accédez à votre espace de prospection TrackRoster.',
@@ -28,6 +29,9 @@ export default async function LoginPage({ searchParams }: PageProps<'/login'>) {
           Vous avez reçu une invitation ? Activer mon accès
         </Link>
       </p>
+      <footer className="mt-6 border-t border-line pt-4 text-xs text-ink-muted">
+        <LegalLinks className="flex flex-wrap justify-center gap-x-4 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a:hover]:text-brand [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-brand" />
+      </footer>
     </AuthShell>
   );
 }

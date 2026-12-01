@@ -1,0 +1,324 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+.page > main {
+  flex: 1;
+}
+.page :global(.marketing-footer) a:focus-visible {
+  outline-color: var(--color-lime);
+}
+.page a {
+  cursor: pointer;
+}
+.page a:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+.page a:active {
+  opacity: 0.8;
+}
+.page :global(.marketing-header) a:focus-visible {
+  outline-color: var(--color-lime);
+}
+.body {
+  width: min(1000px, calc(100% - 64px));
+  margin-inline: auto;
+  padding-block: 40px 64px;
+}
+.article {
+  min-width: 0;
+  padding: clamp(24px, 5vw, 56px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.documentHeading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--color-line);
+}
+.documentIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 12px;
+  color: var(--color-brand);
+  background: var(--color-canvas);
+}
+.documentHeading h1 {
+  min-width: 0;
+  font-size: clamp(26px, 3.5vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.article p strong,
+.article dd strong {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.section {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 32px;
+  padding-block: 36px;
+  border-bottom: 1px solid var(--color-line);
+}
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 8px -20px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 10px;
+  background: var(--color-canvas);
+  opacity: 0;
+}
+.section:last-child {
+  border-bottom: 0;
+}
+.section h2 {
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+.section p + p {
+  margin-top: 16px;
+}
+.section ul {
+  list-style: disc;
+  padding-left: 22px;
+  margin-top: 16px;
+}
+.section li + li {
+  margin-top: 10px;
+}
+.section li::marker {
+  color: var(--color-brand);
+}
+.details {
+  margin-top: 20px;
+  padding-inline: 20px;
+  border: 1px solid var(--color-line-soft);
+  border-radius: 10px;
+  background: var(--color-canvas);
+}
+.details > div {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  gap: 24px;
+  border-top: 1px solid var(--color-line-soft);
+  padding-block: 14px;
+}
+.details > div:first-child {
+  border-top: 0;
+}
+.details dt {
+  color: var(--color-ink-muted);
+  font-size: 13px;
+}
+.details dd {
+  margin: 0;
+}
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-brand);
+  padding-block: 10px;
+  margin-top: 16px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.textLink:hover {
+  text-decoration-thickness: 2px;
+}
+.textLink svg {
+  flex-shrink: 0;
+}
+
+/* Progressive enhancement: content stays readable without animation support. */
+@keyframes documentEnter {
+  from {
+    opacity: 0.55;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .documentHeading {
+    animation: documentEnter 500ms ease-out both;
+  }
+  .section {
+    animation: documentEnter 550ms ease-out both;
+  }
+  .section:nth-of-type(2) {
+    animation-delay: 60ms;
+  }
+  .section:nth-of-type(3) {
+    animation-delay: 120ms;
+  }
+  .section:nth-of-type(n + 4) {
+    animation-delay: 180ms;
+  }
+  .section::before,
+  .details > div {
+    transition:
+      background-color 200ms ease,
+      opacity 200ms ease;
+  }
+  .section h2 {
+    transition: color 200ms ease;
+  }
+  .documentIcon,
+  .textLink svg {
+    transition: transform 200ms ease;
+  }
+  .details {
+    transition: border-color 200ms ease;
+  }
+  @supports (animation-timeline: view()) {
+    .section:nth-of-type(n) {
+      animation: documentEnter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .section:hover::before {
+    opacity: 1;
+  }
+  .section:hover h2 {
+    color: var(--color-brand);
+  }
+  .documentHeading:hover .documentIcon {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+  .details:hover {
+    border-color: var(--color-brand);
+  }
+  .details > div:hover {
+    background: var(--color-surface);
+  }
+  .textLink:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+.section:focus-within::before {
+  opacity: 1;
+}
+.textLink:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article *,
+  .article *::before {
+    animation: none;
+    transition: none;
+    transform: none !important;
+  }
+}
+.skipLink {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  padding: 12px 20px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  z-index: 100;
+}
+.skipLink:focus {
+  top: 12px;
+}
+@media (max-width: 600px) {
+  .body {
+    width: calc(100% - 32px);
+    padding-block: 24px 40px;
+  }
+  .article {
+    padding: 24px 20px;
+    line-height: 1.75;
+  }
+  .documentHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 24px;
+  }
+  .documentIcon {
+    flex-basis: auto;
+    width: 44px;
+    height: 44px;
+  }
+  .details {
+    padding-inline: 14px;
+  }
+  .details > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .section {
+    padding-block: 32px;
+  }
+  .section::before {
+    inset-inline: -12px;
+  }
+  .section h2 {
+    font-size: 21px;
+  }
+}
+@media print {
+  .article *,
+  .article *::before {
+    animation: none;
+    transition: none;
+    transform: none !important;
+  }
+  .section::before {
+    display: none;
+  }
+  .page > :global(.marketing-header),
+  .page > :global(.marketing-footer),
+  .skipLink {
+    display: none;
+  }
+  .body {
+    padding-block: 24px;
+    width: 100%;
+  }
+  .page {
+    background: white;
+    color: black;
+  }
+  .article {
+    padding: 0;
+    border: 0;
+  }
+  .documentIcon {
+    display: none;
+  }
+  .section h2 {
+    break-after: avoid;
+  }
+}

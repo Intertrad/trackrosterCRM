@@ -10,17 +10,16 @@ import {
   FileCheck2,
   Globe2,
   LockKeyhole,
-  Menu,
   Network,
   Radar,
   ShieldCheck,
   Users,
-  X,
 } from 'lucide-react';
-import Link from 'next/link';
 import { createElement, type ReactNode, useEffect, useRef, useState } from 'react';
 
-import { BrandLockup } from '@/components/ui/brand-mark';
+import { MarketingFooter } from './marketing-footer';
+import { MarketingHeader } from './marketing-header';
+import { useMarketingLanguage } from './use-marketing-language';
 
 const problemCards = [
   [
@@ -394,31 +393,15 @@ const frenchPricing = [
   },
 ] as const;
 
-const navItems = [
-  ['Product', '#product'],
-  ['Anti-collision', '#engine'],
-  ['Roles', '#roles'],
-  ['Security', '#security'],
-  ['Pricing', '#pricing'],
-] as const;
-
 type LandingLanguage = 'en' | 'fr';
 
 const landingText = {
   en: {
-    home: 'TrackRoster home',
     statsLabel: 'TrackRoster at a glance',
     product: 'Product',
-    antiCollision: 'Anti-collision',
     roles: 'Roles',
-    security: 'Security',
     pricing: 'Pricing',
-    signIn: 'Sign in',
     bookDemo: 'Book a demo',
-    openMenu: 'Open menu',
-    closeMenu: 'Close menu',
-    languageLabel: 'Interface language',
-    languageHint: 'Change language',
     heroEyebrow: 'Prospecting coordination for multi-company groups',
     heroTitle: 'Every prospect, at the right time, by the right team.',
     heroBody:
@@ -470,18 +453,7 @@ const landingText = {
     ctaBody:
       'Three weeks of pilot, two regions, a measured decision. We set up the matrix and the import with you.',
     downloadDossier: 'Download the dossier',
-    footerDescription: 'Coordination platform for multi-company prospecting.',
-    footerProduct: 'Product',
-    footerRoles: 'Roles',
-    footerCompany: 'Company',
-    about: 'About',
-    faq: 'FAQ',
     contact: 'Contact',
-    status: 'Status',
-    administrator: 'Administrator',
-    auditor: 'Auditor',
-    footerLegal: 'Privacy · Terms · Sub-processors',
-    hostedInFrance: 'hosted in France',
     previewLabel: 'TrackRoster prospect coordination preview',
     contactAllowed: 'Contact allowed',
     noCollision: 'no collision detected',
@@ -495,19 +467,11 @@ const landingText = {
     cooldownStatus: 'Cooldown 6 d',
   },
   fr: {
-    home: 'Accueil TrackRoster',
     statsLabel: 'TrackRoster en un coup d’œil',
     product: 'Produit',
-    antiCollision: 'Anti-collision',
     roles: 'Rôles',
-    security: 'Sécurité',
     pricing: 'Tarifs',
-    signIn: 'Se connecter',
     bookDemo: 'Réserver une démo',
-    openMenu: 'Ouvrir le menu',
-    closeMenu: 'Fermer le menu',
-    languageLabel: 'Langue de l’interface',
-    languageHint: 'Changer de langue',
     heroEyebrow: 'Coordination de prospection pour les groupes multi-entreprises',
     heroTitle: 'Chaque prospect, au bon moment, par la bonne équipe.',
     heroBody:
@@ -560,18 +524,7 @@ const landingText = {
     ctaBody:
       'Trois semaines de pilote, deux régions, une décision mesurée. Nous configurons la matrice et l’import avec vous.',
     downloadDossier: 'Télécharger le dossier',
-    footerDescription: 'Plateforme de coordination de la prospection multi-entreprises.',
-    footerProduct: 'Produit',
-    footerRoles: 'Rôles',
-    footerCompany: 'Entreprise',
-    about: 'À propos',
-    faq: 'FAQ',
     contact: 'Contact',
-    status: 'Statut',
-    administrator: 'Administrateur',
-    auditor: 'Auditeur',
-    footerLegal: 'Confidentialité · Conditions · Sous-traitants',
-    hostedInFrance: 'hébergé en France',
     previewLabel: 'Aperçu de la coordination des prospects TrackRoster',
     contactAllowed: 'Contact autorisé',
     noCollision: 'aucun conflit détecté',
@@ -717,9 +670,8 @@ function HeroPreview({ language }: { language: LandingLanguage }) {
 }
 
 export function LandingPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [language, setLanguage] = useState<LandingLanguage>('fr');
+  const [language, setLanguage] = useMarketingLanguage();
   const copy = landingText[language];
   const localizedProblemCards = language === 'fr' ? frenchProblemCards : problemCards;
   const localizedEngineCards = language === 'fr' ? frenchEngineCards : engineCards;
@@ -728,105 +680,10 @@ export function LandingPage() {
   const localizedFaqs = language === 'fr' ? frenchFaqs : faqs;
   const localizedPricing = language === 'fr' ? frenchPricing : pricing;
 
-  useEffect(() => {
-    const storedLanguage = window.localStorage.getItem('trackroster-landing-language');
-    if (storedLanguage === 'en' || storedLanguage === 'fr') {
-      setLanguage(storedLanguage);
-    }
-  }, []);
-
-  useEffect(() => {
-    window.localStorage.setItem('trackroster-landing-language', language);
-    document.documentElement.lang = language;
-  }, [language]);
-
-  function closeMenu() {
-    setMenuOpen(false);
-  }
-
   return (
     <main className="marketing-page">
       <section className="marketing-hero" id="product">
-        <header className="marketing-header">
-          <div className="marketing-container marketing-header-inner">
-            <Link href="/" className="marketing-brand" aria-label={copy.home} onClick={closeMenu}>
-              <BrandLockup />
-            </Link>
-            <nav className={`marketing-nav ${menuOpen ? 'is-open' : ''}`} aria-label={copy.product}>
-              {navItems.map(([, href], index) => {
-                const labels = [
-                  copy.product,
-                  copy.antiCollision,
-                  copy.roles,
-                  copy.security,
-                  copy.pricing,
-                ];
-                return (
-                  <a href={href} key={href} onClick={closeMenu}>
-                    {labels[index]}
-                  </a>
-                );
-              })}
-              <div className="marketing-nav-actions marketing-nav-actions-mobile">
-                <label className="marketing-language-picker">
-                  <span className="sr-only">{copy.languageLabel}</span>
-                  <Globe2 aria-hidden="true" />
-                  <select
-                    aria-label={copy.languageHint}
-                    value={language}
-                    onChange={(event) => setLanguage(event.target.value as LandingLanguage)}
-                  >
-                    <option value="fr">Français</option>
-                    <option value="en">English</option>
-                  </select>
-                </label>
-                <Link
-                  href="/login"
-                  className="marketing-button marketing-button-ghost"
-                  onClick={closeMenu}
-                >
-                  {copy.signIn}
-                </Link>
-                <a
-                  href="#demo"
-                  className="marketing-button marketing-button-primary"
-                  onClick={closeMenu}
-                >
-                  {copy.bookDemo}
-                </a>
-              </div>
-            </nav>
-            <div className="marketing-nav-actions marketing-nav-actions-desktop">
-              <label className="marketing-language-picker">
-                <span className="sr-only">{copy.languageLabel}</span>
-                <Globe2 aria-hidden="true" />
-                <select
-                  aria-label={copy.languageHint}
-                  value={language}
-                  onChange={(event) => setLanguage(event.target.value as LandingLanguage)}
-                >
-                  <option value="fr">Français</option>
-                  <option value="en">English</option>
-                </select>
-              </label>
-              <Link href="/login" className="marketing-button marketing-button-ghost">
-                {copy.signIn}
-              </Link>
-              <a href="#demo" className="marketing-button marketing-button-primary">
-                {copy.bookDemo}
-              </a>
-            </div>
-            <button
-              type="button"
-              className="marketing-menu-toggle"
-              aria-expanded={menuOpen}
-              aria-label={menuOpen ? copy.closeMenu : copy.openMenu}
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-            </button>
-          </div>
-        </header>
+        <MarketingHeader language={language} onLanguageChange={setLanguage} />
 
         <div className="marketing-container marketing-hero-grid">
           <div className="marketing-hero-copy">
@@ -1094,41 +951,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      <footer className="marketing-footer">
-        <div className="marketing-container marketing-footer-grid">
-          <div className="marketing-footer-brand">
-            <BrandLockup />
-            <p>{copy.footerDescription}</p>
-          </div>
-          <div>
-            <strong>{copy.footerProduct}</strong>
-            <a href="#engine">{copy.antiCollision}</a>
-            <a href="#roles">{copy.roles}</a>
-            <a href="#security">{copy.security}</a>
-            <a href="#pricing">{copy.pricing}</a>
-          </div>
-          <div>
-            <strong>{copy.footerRoles}</strong>
-            <a href="#roles">{language === 'fr' ? 'Prospecteur' : 'Prospector'}</a>
-            <a href="#roles">Manager</a>
-            <a href="#roles">{language === 'fr' ? 'Direction' : 'Director'}</a>
-            <a href="#security">{copy.administrator}</a>
-            <a href="#security">{copy.auditor}</a>
-          </div>
-          <div>
-            <strong>{copy.footerCompany}</strong>
-            <a href="#product">{copy.about}</a>
-            <a href="#demo">{copy.bookDemo}</a>
-            <a href="#faq">{copy.faq}</a>
-            <a href="mailto:hello@trackroster.com">{copy.contact}</a>
-            <a href="#security">{copy.status}</a>
-          </div>
-        </div>
-        <div className="marketing-container marketing-footer-bottom">
-          <span>© 2026 TrackRoster — {copy.hostedInFrance}</span>
-          <span>{copy.footerLegal}</span>
-        </div>
-      </footer>
+      <MarketingFooter language={language} />
     </main>
   );
 }
