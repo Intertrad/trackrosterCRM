@@ -39,7 +39,6 @@ export const legalNoticeEn: LegalDocument = {
       title: 'Hosting',
       paragraphs: [
         'TrackRoster uses hosting services from Vercel, Render and Supabase. The administrative addresses published by these providers are listed below; they do not necessarily indicate where data is stored.',
-        '**To be completed: countries where Vercel processes website data, and the hosting providers’ telephone numbers.**',
       ],
       details: [
         {
@@ -111,7 +110,6 @@ export const privacyPolicyEn: LegalDocument = {
       paragraphs: [
         'Access to data depends on each person’s permissions, team and scope. Managers and administrators access the information they need for their duties. Authorised technical personnel may access it for operations or support, limited to what they need.',
         'Vercel hosts the website. Render hosts the application server in Frankfurt, Germany. Supabase hosts the database and documents in Frankfurt, Germany, within the European Union.',
-        '**To be completed: other countries where data is processed or accessed, particularly by Vercel, and safeguards applicable to any transfers outside the European Economic Area.**',
       ],
       link: { href: '/mentions-legales#hebergement', label: 'Hosting information' },
     },
@@ -119,10 +117,9 @@ export const privacyPolicyEn: LegalDocument = {
       id: 'conservation',
       title: 'Data retention',
       paragraphs: [
-        'The planned retention period for personal data in TrackRoster is 120 days from the creation of each data item. The current version does not implement general automatic erasure at that deadline, so data may remain stored beyond that period.',
-        'Deleting a prospect or contact currently archives it: the data remains in the database. When a message can be deleted, its text is erased, but its database record is retained.',
-        'A database backup tool is available. Backup frequency, retention periods and deletion of older copies still need to be confirmed for the environment in use. Files and attachments require a separate backup.',
-        '**To be completed: implementation of deletion or anonymisation after 120 days, backup frequency and retention periods, including file backups, and the time it takes for deleted data to disappear from those copies.**',
+        'Personal data is retained while the account is active or while the data remains useful for prospecting. The planned retention period after deletion of the account or of the data concerned is 120 days. The current version does not yet implement automatic purging at that deadline, so data may remain stored beyond that period.',
+        'Deleting a prospect or contact currently archives it: its data remains in the database. When a message can be deleted, its original text is erased, but its database record is retained.',
+        'A database backup tool is available. Backup frequency, retention periods and deletion of older copies still need to be confirmed for the environment in use. Files and attachments require a separate backup. Deleted data may remain in those copies; the time until its erasure has not yet been confirmed.',
         'Removing access does not automatically delete shared history. Deletion requests are assessed in light of the purposes, individuals’ rights and applicable obligations.',
       ],
     },

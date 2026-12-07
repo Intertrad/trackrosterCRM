@@ -35,8 +35,9 @@ doit être reportée dans les deux fichiers. Le sélecteur de langue de l’accu
 pilote aussi les trois documents, leur header et leur footer ; le choix est
 conservé dans le navigateur. Les URL et les ancres restent identiques.
 
-L’utilisateur a confirmé une durée de conservation de **120 jours à compter de
-la création de chaque donnée** et les
+Le 7 décembre 2026, l’utilisateur a confirmé une durée de conservation prévue de
+**120 jours à compter de la suppression du compte ou des données**, en remplaçant
+le point de départ initial à la création, et les
 prestataires **Vercel, Render et Supabase**. Ces informations sont reportées dans
 les versions française et anglaise. Les adresses administratives sont issues de :
 
@@ -56,13 +57,18 @@ ne prouvent pas la localisation des données du projet. Pour Supabase,
 vérifier l’entité contractante : les conditions standard désignent Supabase Pte. Ltd.
 hors achat via AWS Marketplace.
 
-Les passages entourés de `**` restent affichés en gras pour les précisions manquantes :
+Les encadrés « À compléter » ont été retirés de l’interface le 1er décembre 2026.
+Points restant ouverts hors interface : pays de traitement effectifs chez Vercel et
+garanties applicables aux transferts hors EEE ; coordonnées téléphoniques des
+hébergeurs (non indiquées faute de source fiable).
 
-| Document et section              | Informations à renseigner                                                                                                                                                                 |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `legalNotice`, `hebergement`     | Pays de traitement effectifs chez Vercel ; coordonnées téléphoniques des hébergeurs.                                                                                                      |
-| `privacyPolicy`, `destinataires` | Autres pays de traitement ou d’accès et garanties applicables aux éventuels transferts hors EEE.                                                                                          |
-| `privacyPolicy`, `conservation`  | Mise en œuvre de la suppression ou de l’anonymisation à 120 jours ; fréquence et durée de conservation des sauvegardes, fichiers inclus ; délai d’effacement des données dans les copies. |
+La conservation est désormais présentée ainsi : données conservées tant que le compte
+est actif ou qu’elles restent utiles, puis **120 jours à compter de la suppression du
+compte ou des données concernées** comme durée prévue. Les deux langues précisent
+que la purge automatique à cette échéance reste à mettre en place et que les données
+peuvent rester au-delà. Elles indiquent aussi que la fréquence et la conservation des
+sauvegardes, fichiers inclus, ainsi que l’effacement des anciennes copies restent
+à confirmer. Aucun effacement définitif à 120 jours n’est présenté comme opérationnel.
 
 Le paragraphe sur l’hébergement de la confidentialité renvoie également à la
 rubrique correspondante des mentions légales pour éviter des informations contradictoires.
@@ -98,7 +104,8 @@ exécuté pour cette mise à jour des textes.
 ## Vérification de l’interface bilingue
 
 - Les quatre tests du composant vérifient le changement de langue des trois
-  documents, le header/footer, la préférence mémorisée, les ancres et les champs en gras.
+  documents, le header/footer, la préférence mémorisée, les ancres et l’absence
+  d’anciens libellés « À compléter » dans la version anglaise.
 - ESLint et la compilation Next.js avec TypeScript passent.
 - Les trois routes locales répondent en HTTP 200.
 - Après réinitialisation de l’outil navigateur, les effets ont été vérifiés dans
