@@ -57,7 +57,6 @@ export const legalNotice: LegalDocument = {
       title: 'Hébergement',
       paragraphs: [
         'L’hébergement de TrackRoster repose sur les services de Vercel, Render et Supabase. Les coordonnées administratives publiées par ces prestataires sont indiquées ci-dessous ; elles ne désignent pas nécessairement le lieu de stockage des données.',
-        '**À compléter : pays de traitement du site chez Vercel et coordonnées téléphoniques des hébergeurs.**',
       ],
       details: [
         {
@@ -129,7 +128,6 @@ export const privacyPolicy: LegalDocument = {
       paragraphs: [
         'L’accès aux données dépend des habilitations, de l’équipe et du périmètre de chacun. Les responsables et les administrateurs accèdent aux informations nécessaires à leurs missions. Les intervenants techniques habilités peuvent y accéder pour l’exploitation ou l’assistance, dans la limite de leurs besoins.',
         'Vercel héberge le site. Render héberge le serveur de l’application à Francfort, en Allemagne. Supabase héberge la base de données et les documents à Francfort, en Allemagne, dans l’Union européenne.',
-        '**À compléter : autres pays de traitement ou d’accès aux données, notamment chez Vercel, et garanties applicables aux éventuels transferts hors de l’Espace économique européen.**',
       ],
       link: { href: '/mentions-legales#hebergement', label: 'Informations sur l’hébergement' },
     },
@@ -137,10 +135,9 @@ export const privacyPolicy: LegalDocument = {
       id: 'conservation',
       title: 'Conservation des données',
       paragraphs: [
-        'La durée de conservation prévue pour les données personnelles de TrackRoster est de 120 jours à compter de la création de chaque donnée. Dans la version actuelle, aucun effacement automatique général à cette échéance n’est mis en place : les données peuvent donc rester conservées au-delà de cette durée.',
-        'La suppression d’un prospect ou d’un contact correspond actuellement à un archivage : les données restent en base. Lorsqu’un message peut être supprimé, son texte est effacé, mais son enregistrement est conservé.',
-        'Un outil de sauvegarde de la base de données est disponible. La fréquence des sauvegardes, leur durée de conservation et l’effacement des anciennes copies restent à confirmer pour l’environnement utilisé. Les fichiers et pièces jointes nécessitent une sauvegarde distincte.',
-        '**À compléter : mise en œuvre de la suppression ou de l’anonymisation à 120 jours, fréquence et durée de conservation des sauvegardes, y compris celles des fichiers, et délai de disparition des données supprimées dans ces copies.**',
+        'Les données personnelles sont conservées tant que le compte est actif ou que les données restent utiles à la prospection. La durée de conservation prévue après la suppression du compte ou des données concernées est de 120 jours. Dans la version actuelle, la purge automatique à cette échéance reste à mettre en place : les données peuvent donc rester conservées au-delà de cette durée.',
+        'La suppression d’un prospect ou d’un contact correspond actuellement à un archivage : ses données restent en base. Lorsqu’un message peut être supprimé, son texte original est effacé, mais son enregistrement est conservé.',
+        'Un outil de sauvegarde de la base de données est disponible. La fréquence des sauvegardes, leur durée de conservation et l’effacement des anciennes copies restent à confirmer pour l’environnement utilisé. Les fichiers et pièces jointes nécessitent une sauvegarde distincte. Les données supprimées peuvent subsister dans ces copies ; leur délai d’effacement n’est pas encore confirmé.',
         'Le retrait d’un accès ne supprime pas automatiquement l’historique partagé. Les demandes de suppression sont examinées en tenant compte des finalités, des droits des personnes et des obligations applicables.',
       ],
     },

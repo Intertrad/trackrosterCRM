@@ -52,17 +52,14 @@ describe('Legal document language', () => {
     },
   );
 
-  it('restores the landing language across legal pages and preserves missing information in bold', () => {
+  it('restores the landing language across legal pages without leftover placeholders', () => {
     localStorage.setItem('trackroster-landing-language', 'en');
     const first = render(<LegalPage document={legalNotice} englishDocument={legalNoticeEn} />);
-    expect(screen.getByText(/^To be completed:/).tagName).toBe('STRONG');
+    expect(screen.queryByText(/To be completed/)).toBeNull();
     first.unmount();
     render(<LegalPage document={privacyPolicy} englishDocument={privacyPolicyEn} />);
     expect(screen.getByRole('heading', { level: 1, name: 'Privacy' })).toBeInTheDocument();
-    expect(screen.getAllByText(/^To be completed:/)).toHaveLength(2);
-    for (const placeholder of screen.getAllByText(/^To be completed:/)) {
-      expect(placeholder.tagName).toBe('STRONG');
-    }
+    expect(screen.queryByText(/To be completed/)).toBeNull();
     expect(screen.getByRole('link', { name: 'Hosting information' })).toHaveAttribute(
       'href',
       '/mentions-legales#hebergement',
